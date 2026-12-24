@@ -32,7 +32,7 @@ ADM Cube 是面向科研团队的基础设施平台。成员使用一个 **Cube 
 
 ## 部署顺序
 
-1. 先安装 Cube SSO，验证登录和 LDAPS，再在同一管理机安装 Cube Portal。
+1. 在管理机使用 [Toolkit](https://github.com/adm-cube-infra/Toolkit) 的 `bin/init` 和 `bin/up` 安装 Cube SSO 与 Cube Portal，验证统一登录和 LDAPS。
 2. 在门户按需登记业务站点、计算节点和 BMC。计算节点逐台确认启用。Usage 可先空载部署，节点接入后再配置采集和转发。
 3. 同一类服务可以登记多个实例，各自领取配置、分配权限并查看回执。存量账号按站点迁移，AI 密钥和 Git 令牌在关联变更后需要重新签发。
 
@@ -42,6 +42,7 @@ Cube SSO 与 Cube Portal 部署在同一台管理主机上。SSO 负责身份认
 
 | 组件 | 职责 | Cube ID 集成分支 |
 | --- | --- | --- |
+| Cube Toolkit | 管理端首次部署、门户配置接入和实例生命周期管理 | [Toolkit · main](https://github.com/adm-cube-infra/Toolkit/tree/main) · [部署指南](https://github.com/adm-cube-infra/Docs/blob/main/deployment/toolkit.md) |
 | Cube SSO | 基于 authentik 提供 OIDC 登录、LDAP 目录与网页单点退出 | [SSO · main](https://github.com/adm-cube-infra/SSO/tree/main) · [部署指南](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) |
 | Cube Portal | 个人中心、IAM 管理控制台、身份关联与策略下发 | [Portal · main](https://github.com/adm-cube-infra/Portal/tree/main) · [部署指南](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) |
 | Cube Compute | 接入计算节点，按节点执行 SSH、外网访问和 sudo 授权，回报会话与策略状态 | [Compute · main](https://github.com/adm-cube-infra/Compute/tree/main) · [部署指南](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) |
