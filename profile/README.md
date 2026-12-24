@@ -50,7 +50,7 @@ Cube SSO 与 Cube Portal 部署在同一台管理主机上。SSO 负责身份认
 | Cube AI | 模型路由、API 密钥管理、按用户限流和用量统计 | [AI · main](https://github.com/adm-cube-infra/AI/tree/main) · [部署指南](https://github.com/adm-cube-infra/AI/blob/main/Deploy.md) |
 | Ayakaleaf | 在线 LaTeX 协作、管理员身份同步与 Git 访问控制 | [Ayakaleaf · cube-server-pro](https://github.com/adm-cube-infra/Ayakaleaf/tree/cube-server-pro) · [部署指南](https://github.com/adm-cube-infra/Ayakaleaf/blob/cube-server-pro/Deploy.md) |
 
-接入 Cube ID 时，请显式选择 Usage 的 `cube-main` 和 Ayakaleaf 的 `cube-server-pro`。这两个仓库的默认分支分别维护[独立版资源台账](https://github.com/adm-cube-infra/Usage/tree/main)和[独立版论文协作站点](https://github.com/adm-cube-infra/Ayakaleaf/tree/server-pro)。
+Usage 默认使用 `cube-main`，Ayakaleaf 默认使用 `cube-server-pro`。原分支继续维护[独立版资源台账](https://github.com/adm-cube-infra/Usage/tree/main)和[独立版论文协作站点](https://github.com/adm-cube-infra/Ayakaleaf/tree/server-pro)。
 
 ## 应用文档与运维工具
 
