@@ -2,6 +2,8 @@
 
 ADM Cube 是面向科研团队的基础设施平台。成员使用一个 **Cube ID** 登录个人中心，连接计算节点、查看资源用量、调用 AI 模型，或与合作者共同撰写 LaTeX 论文。
 
+[平台文档](https://github.com/adm-cube-infra/Docs) · [部署顺序](https://github.com/adm-cube-infra/Docs/blob/main/deployment/README.md) · [权限对照](https://github.com/adm-cube-infra/Docs/blob/main/admin-guide/iam-permissions.md) · [开发待办](https://github.com/adm-cube-infra/Docs/blob/main/TODO.md)
+
 ## 从个人中心开始
 
 登录 Cube Portal 后，个人中心会列出你有权使用的应用和计算节点。选择网页应用即可通过统一认证进入对应的工作台。连接计算节点时，可以在个人中心登记 SSH 公钥，查看节点地址和端口。
