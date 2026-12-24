@@ -16,11 +16,17 @@ ADM Cube 是面向科研团队的基础设施平台。成员使用一个 **Cube 
 
 ## 一个身份，按需授权
 
-**同一成员在不同服务器上可以保留不同的 Linux 账号。** 例如，一位成员在两台计算节点上的用户名和 UID 都不同。管理员将两个账号分别关联到该成员的 Cube ID 后，成员就能在同一个台账工作台切换节点，查看各自的历史用量。
+**已有账号可逐个迁移。** 同一成员可以在不同节点保留各自的 Linux UID 和主目录。超级管理员分别关联节点账号和台账历史记录，成员按授权查看对应时间段的用量。账号关联不会自动授予 SSH 登录权。
 
 **权限按应用和节点分别分配。** 同一位成员可以管理一台计算节点，在另一台上只有 SSH 登录权限，同时以普通用户身份使用 AI 和论文协作服务。管理员可以通过角色批量授权，提交前预览最终权限，提交后查看各服务和节点的生效进度。
 
 **网页和 SSH 会话分开管理。** 在电脑上退出一个通过 Cube ID 登录的网页应用，同一浏览器中的关联网页会话会一并退出。手机上的登录和正在运行的 SSH 会话保持独立。
+
+## 部署顺序
+
+1. 先安装 Cube SSO，验证登录和 LDAPS，再在同一管理机安装 Cube Portal。
+2. 在门户按需登记业务站点、计算节点和 BMC。计算节点逐台确认启用。Usage 可先空载部署，节点接入后再配置采集和转发。
+3. 同一类服务可以登记多个实例，各自领取配置、分配权限并查看回执。存量账号按站点迁移，AI 密钥和 Git 令牌在关联变更后需要重新签发。
 
 ## 代码与部署
 
@@ -31,6 +37,7 @@ Cube SSO 与 Cube Portal 部署在同一台管理主机上。SSO 负责身份认
 | Cube SSO | 基于 authentik 提供 OIDC 登录、LDAP 目录与网页单点退出 | [SSO · main](https://github.com/adm-cube-infra/SSO/tree/main) · [部署指南](https://github.com/adm-cube-infra/SSO/blob/main/Deploy.md) |
 | Cube Portal | 个人中心、IAM 管理控制台、身份关联与策略下发 | [Portal · main](https://github.com/adm-cube-infra/Portal/tree/main) · [部署指南](https://github.com/adm-cube-infra/Portal/blob/main/Deploy.md) |
 | Cube Compute | 接入计算节点，按节点执行 SSH、外网访问和 sudo 授权，回报会话与策略状态 | [Compute · main](https://github.com/adm-cube-infra/Compute/tree/main) · [部署指南](https://github.com/adm-cube-infra/Compute/blob/main/Deploy.md) |
+| Cube BMC | 按设备登记 RADIUS 配置、授予管理员权限和撤权 | [BMC · main](https://github.com/adm-cube-infra/BMC/tree/main) · [部署指南](https://github.com/adm-cube-infra/BMC/blob/main/Deploy.md) |
 | Cube Usage | 节点采集、实时监控、跨节点统计与报表导出 | [Usage · cube-main](https://github.com/adm-cube-infra/Usage/tree/cube-main) · [部署指南](https://github.com/adm-cube-infra/Usage/blob/cube-main/Deploy.md) |
 | Cube AI | 模型路由、API 密钥管理、按用户限流和用量统计 | [AI · main](https://github.com/adm-cube-infra/AI/tree/main) · [部署指南](https://github.com/adm-cube-infra/AI/blob/main/Deploy.md) |
 | Ayakaleaf | 在线 LaTeX 协作、管理员身份同步与 Git 访问控制 | [Ayakaleaf · cube-server-pro](https://github.com/adm-cube-infra/Ayakaleaf/tree/cube-server-pro) · [部署指南](https://github.com/adm-cube-infra/Ayakaleaf/blob/cube-server-pro/Deploy.md) |
