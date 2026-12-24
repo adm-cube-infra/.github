@@ -28,7 +28,7 @@ ADM Cube 是面向科研团队的基础设施平台。成员使用一个 **Cube 
 
 管理员提交授权前可以按账号和应用核对权限变化，查看预计断开的 SSH 会话和受影响的任务。超级管理员降权需要另一位超级管理员操作。
 
-目录查询、权限同步和统一退出使用独立的服务账号。超级管理员可以从门户轮换服务凭据，核对分发结果，也可以为原有节点和业务站点变更地址。详见[凭据轮换与地址迁移](https://github.com/adm-cube-infra/Docs/blob/main/superadmin-guide/changes.md)。
+目录查询、权限同步和统一退出使用独立的服务账号。超级管理员可以从门户轮换服务凭据，核对分发结果。详见[凭据轮换与网络维护](https://github.com/adm-cube-infra/Docs/blob/main/superadmin-guide/changes.md)。
 
 ## 部署顺序
 
